@@ -59,6 +59,16 @@ RSpec.describe "Api::V1::Likes", type: :request do
 
       expect(response).to have_http_status(:unauthorized)
     end
+
+    it "lets guests see the feed" do
+      create(:video, user: other_user, title: "Public one")
+
+      get "/api/v1/videos"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body.first["liked_by_me"]).to eq(false)
+    end
+    
   end
 
   describe "DELETE /api/v1/videos/:video_id/like" do
