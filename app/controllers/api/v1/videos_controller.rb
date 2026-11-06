@@ -1,6 +1,10 @@
 module Api
   module V1
     class VideosController < BaseController
+
+      skip_before_action :authenticate_request, only: [:index, :show]
+      before_action :authenticate_optional, only: [:index, :show]
+
       def create
         video = current_user.videos.new(video_params)
 
@@ -44,11 +48,13 @@ module Api
 
       private
       def liked_video_ids_for(videos)
+        return Set.new unless current_user
+
         current_user.likes.where(video_id: videos.map(&:id)).pluck(:video_id).to_set
       end
 
       def liked?(video)
-        current_user.likes.exists?(video: video)
+        current_user ? current_user.likes.exists?(video: video) : false
       end
 
       def video_response(video, liked: false)

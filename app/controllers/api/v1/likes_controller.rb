@@ -23,7 +23,7 @@ module Api
       def set_video
         @video = Video.find(params[:video_id])
 
-        if @video.private_video? && @video.user_id != current_user.id
+        if @video.private_video? && @video.user_id != current_user&.id
           render json: { error: "Video not found" }, status: :not_found
         end
       rescue ActiveRecord::RecordNotFound
