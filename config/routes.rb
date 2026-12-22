@@ -6,6 +6,7 @@ Rails.application.routes.draw do
       resources :videos, only: [:create, :show, :index, :update] do
         resource :like, only: [:create, :destroy]
       end
+      resources :profiles, only: [:create, :update]
     end
   end
   get "me", to: "auth#me"
