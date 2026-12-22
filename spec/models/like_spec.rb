@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe Like, type: :model do
   describe "associations" do
-    it { should belong_to(:user) }
+    it { should belong_to(:profile) }
     it { should belong_to(:video).counter_cache(true) }
   end
 
@@ -10,7 +10,7 @@ RSpec.describe Like, type: :model do
     subject { create(:like) }
 
     it do
-      should validate_uniqueness_of(:user_id)
+      should validate_uniqueness_of(:profile_id)
         .scoped_to(:video_id)
         .with_message("has already liked this video")
     end
@@ -19,7 +19,7 @@ RSpec.describe Like, type: :model do
   describe "database unique index" do
     it "blocks a duplicate even when validations are skipped" do
       like = create(:like)
-      duplicate = build(:like, user: like.user, video: like.video)
+      duplicate = build(:like, profile: like.profile, video: like.video)
 
       expect { duplicate.save!(validate: false) }
         .to raise_error(ActiveRecord::RecordNotUnique)

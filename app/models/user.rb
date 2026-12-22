@@ -1,12 +1,9 @@
 class User < ApplicationRecord
   has_secure_password
 
-  has_many :videos, dependent: :destroy
-  has_many :likes, dependent: :destroy
-  has_many :liked_videos, through: :likes, source: :video
-
+  # Profiles are created in a separate step after signup, so a user may not have one yet.
+  has_one :profile, dependent: :destroy
 
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :username, presence: true, uniqueness: true
   validates :password, length: { minimum: 8 }, if: -> { new_record? || !password.nil? }
 end

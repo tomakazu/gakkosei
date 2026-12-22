@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :video do
-    user
+    profile
     title { "Intro to Rails" }
     visibility { :public_video }
 

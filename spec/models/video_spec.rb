@@ -4,7 +4,7 @@ RSpec.describe Video, type: :model do
   subject { build(:video) }
 
   describe "validations" do
-    it { is_expected.to belong_to(:user) }
+    it { is_expected.to belong_to(:profile) }
     it { is_expected.to validate_presence_of(:title) }
     it { is_expected.to validate_length_of(:title).is_at_most(100) }
     it { is_expected.to validate_length_of(:description).is_at_most(5000) }
@@ -73,7 +73,7 @@ RSpec.describe Video, type: :model do
   end
 
   describe "associations" do
-    it { should belong_to(:user) }
+    it { should belong_to(:profile).counter_cache(:videos_count) }
     it { should have_many(:likes).dependent(:destroy) }
   end
 end

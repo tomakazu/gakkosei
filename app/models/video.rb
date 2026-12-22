@@ -1,5 +1,5 @@
 class Video < ApplicationRecord
-  belongs_to :user
+  belongs_to :profile, counter_cache: :videos_count
 
   has_one_attached :raw_video
   has_many :likes, dependent: :destroy

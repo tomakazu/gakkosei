@@ -6,8 +6,6 @@ RSpec.describe User, type: :model do
   describe "validations" do
     it { is_expected.to validate_presence_of(:email) }
     it { is_expected.to validate_uniqueness_of(:email) }
-    it { is_expected.to validate_presence_of(:username) }
-    it { is_expected.to validate_uniqueness_of(:username) }
     it { is_expected.to validate_length_of(:password).is_at_least(8) }
     it { is_expected.to have_secure_password }
 
@@ -16,8 +14,6 @@ RSpec.describe User, type: :model do
   end
 
   describe "associations" do
-    it { is_expected.to have_many(:videos).dependent(:destroy) }
-    it { should have_many(:likes).dependent(:destroy) }
-    it { should have_many(:liked_videos).through(:likes).source(:video) }
+    it { is_expected.to have_one(:profile).dependent(:destroy) }
   end
 end
