@@ -9,8 +9,8 @@ class Video < ApplicationRecord
   enum :status, { pending_upload: 0, processing: 1, ready: 2, failed: 3 }, default: :pending_upload
   enum :visibility, { public_video: 0, unlisted: 1, private_video: 2 }, default: :private_video
 
-  validates :title, presence: true, length: { maximum: 100 }
-  validates :description, length: { maximum: 5000 }
+  validates :title, presence: true, length: { minimum: 3 }
+  validates :description, length: { minimum: 10 }
 
   # Basic guard: don't let a video go "ready" without an actual file attached
   validate :raw_video_present_if_ready

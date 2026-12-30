@@ -6,8 +6,7 @@ module Api
       before_action :authenticate_optional, only: [:index, :show]
 
       def create
-        video = current_user.videos.new(video_params)
-
+        video = current_user.profile.videos.new(video_params)
         if video.save
           render json: { id: video.id, status: video.status }, status: :created
         else
