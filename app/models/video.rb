@@ -7,7 +7,7 @@ class Video < ApplicationRecord
   after_commit :trigger_transcoding, on: :create, if: -> { raw_video.attached? }
 
   enum :status, { pending_upload: 0, processing: 1, ready: 2, failed: 3 }, default: :pending_upload
-  enum :visibility, { public_video: 0, unlisted: 1, private_video: 2 }, default: :private_video
+  enum :visibility, { public_video: 0, unlisted: 1, private_video: 2 }, default: :public_video
 
   validates :title, presence: true, length: { minimum: 3 }
   validates :description, length: { minimum: 10 }

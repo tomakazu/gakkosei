@@ -3,6 +3,11 @@ class ApplicationController < ActionController::Base
 
   attr_reader :current_user
 
+  def current_profile
+    @current_profile ||= current_user&.profile
+  end
+  helper_method :current_profile
+
   private
 
   def authenticate_request

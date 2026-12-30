@@ -6,7 +6,7 @@ module Api
       before_action :authenticate_optional, only: [:index, :show]
 
       def create
-        video = current_user.profile.videos.new(video_params)
+        video = current_profile.videos.new(video_params)
         if video.save
           render json: { id: video.id, status: video.status }, status: :created
         else
@@ -49,11 +49,11 @@ module Api
       def liked_video_ids_for(videos)
         return Set.new unless current_user
 
-        current_user.profile.likes.where(video_id: videos.map(&:id)).pluck(:video_id).to_set
+        current_profile.likes.where(video_id: videos.map(&:id)).pluck(:video_id).to_set
       end
 
       def liked?(video)
-        current_user ? current_user.likes.exists?(video: video) : false
+        current_profile ? current_profile.likes.exists?(video: video) : false
       end
 
       def video_response(video, liked: false)

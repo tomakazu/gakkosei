@@ -3,7 +3,7 @@ module Api
     class ProfilesController < BaseController
       def create
         # Check first: building a second has_one profile would destroy the existing one.
-        if current_user.profile
+        if current_profile
           return render json: { error: "Profile already exists" }, status: :conflict
         end
 
