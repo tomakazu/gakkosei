@@ -2,6 +2,7 @@ FactoryBot.define do
   factory :video do
     profile
     title { "Intro to Rails" }
+    description { "A beginner-friendly walkthrough of Rails basics." }
     visibility { :public_video }
 
     trait :private do

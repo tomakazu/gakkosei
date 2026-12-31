@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :like do
     profile
-    video
+    association :likeable, factory: :video
   end
 end

@@ -15,7 +15,9 @@ class Profile < ApplicationRecord
 
   has_many :videos, dependent: :destroy
   has_many :likes, dependent: :destroy
-  has_many :liked_videos, through: :likes, source: :video
+  has_many :comments, dependent: :destroy
+  has_many :liked_videos, through: :likes, source: :likeable, source_type: "Video"
+  has_many :liked_comments, through: :likes, source: :likeable, source_type: "Comment"
 
   has_one_attached :avatar
   has_one_attached :banner

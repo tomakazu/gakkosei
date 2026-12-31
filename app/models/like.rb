@@ -1,6 +1,6 @@
 class Like < ApplicationRecord
   belongs_to :profile
-  belongs_to :video, counter_cache: true
+  belongs_to :likeable, polymorphic: true, counter_cache: true
 
-  validates :profile_id, uniqueness: { scope: :video_id, message: "has already liked this video" }
+  validates :profile_id, uniqueness: { scope: [:likeable_type, :likeable_id], message: "has already liked this" }
 end

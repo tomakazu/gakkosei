@@ -7,7 +7,7 @@ RSpec.describe Profile, type: :model do
     it { is_expected.to belong_to(:user) }
     it { is_expected.to have_many(:videos).dependent(:destroy) }
     it { is_expected.to have_many(:likes).dependent(:destroy) }
-    it { is_expected.to have_many(:liked_videos).through(:likes).source(:video) }
+    it { is_expected.to have_many(:liked_videos).through(:likes).source(:likeable) }
   end
 
   describe "validations" do

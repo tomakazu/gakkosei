@@ -5,7 +5,7 @@ module Api
 
       # POST /api/v1/videos/:video_id/like
       def create
-        current_user.likes.find_or_create_by!(video: @video)
+        current_profile.likes.find_or_create_by!(likeable: @video)
         render json: like_state
       rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
         # Two requests at the same moment: the other one already liked it. Still a success.
@@ -14,7 +14,7 @@ module Api
 
       # DELETE /api/v1/videos/:video_id/like
       def destroy
-        current_user.likes.find_by(video: @video)&.destroy
+        current_profile.likes.find_by(likeable: @video)&.destroy
         render json: like_state
       end
 
@@ -32,7 +32,7 @@ module Api
 
       def like_state
         {
-          liked: current_user.likes.exists?(video: @video),
+          liked: current_profile.likes.exists?(likeable: @video),
           likes_count: @video.reload.likes_count
         }
       end

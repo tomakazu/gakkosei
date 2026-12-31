@@ -49,11 +49,11 @@ module Api
       def liked_video_ids_for(videos)
         return Set.new unless current_user
 
-        current_profile.likes.where(video_id: videos.map(&:id)).pluck(:video_id).to_set
+        current_profile.likes.where(likeable: videos).pluck(:likeable_id).to_set
       end
 
       def liked?(video)
-        current_profile ? current_profile.likes.exists?(video: video) : false
+        current_profile ? current_profile.likes.exists?(likeable: video) : false
       end
 
       def video_response(video, liked: false)
