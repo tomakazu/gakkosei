@@ -45,7 +45,6 @@ module Api
         params.require(:video).permit(:title, :description, :visibility, :raw_video)
       end
 
-      private
       def liked_video_ids_for(videos)
         return Set.new unless current_user
 
