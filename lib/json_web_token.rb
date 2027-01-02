@@ -1,7 +1,8 @@
 class JsonWebToken
   SECRET_KEY = Rails.application.credentials.secret_key_base
+  LIFETIME = 24.hours
 
-  def self.encode(payload, exp = 24.hours.from_now)
+  def self.encode(payload, exp = LIFETIME.from_now)
     payload[:exp] = exp.to_i
     JWT.encode(payload, SECRET_KEY)
   end

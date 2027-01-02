@@ -23,5 +23,15 @@ module Gakkosei
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Browser origins allowed to call the API with cookies. Used by CORS
+    # (config/initializers/cors.rb) and by the CSRF check in ApplicationController.
+    # Comma-separated. If unset outside development/test, no origin is allowed.
+    default_origin = Rails.env.local? ? "http://localhost:8080" : ""
+    config.x.frontend_origins = ENV.fetch("FRONTEND_ORIGIN", default_origin)
+                                   .split(",").map { |origin| origin.strip.chomp("/") }.reject(&:empty?)
+    if config.x.frontend_origins.include?("*")
+      raise ArgumentError, "FRONTEND_ORIGIN must list exact origins; '*' does not work with cookies"
+    end
   end
 end

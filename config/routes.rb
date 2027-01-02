@@ -3,6 +3,8 @@ Rails.application.routes.draw do
     namespace :v1 do
       post "signup", to: "auth#signup"
       post "login", to: "auth#login"
+      delete "logout", to: "auth#logout"
+      get "me", to: "auth#me"
       resources :videos, only: [:create, :show, :index, :update] do
         resource :like, only: [:create, :destroy]
       end
@@ -12,5 +14,4 @@ Rails.application.routes.draw do
       resources :profiles, only: [:create, :update]
     end
   end
-  get "me", to: "auth#me"
 end

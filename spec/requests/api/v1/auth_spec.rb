@@ -11,7 +11,8 @@ RSpec.describe "Auth API", type: :request do
 
       expect(response).to have_http_status(:created)
       expect(response.parsed_body["token"]).to be_present
-      expect(response.parsed_body.dig("user", "username")).to eq("newbie")
+      # The username is set later, when the profile is created.
+      expect(response.parsed_body["user"]).to eq("id" => User.last.id, "username" => nil, "profile_id" => nil)
     end
 
     it "rejects a duplicate email" do
